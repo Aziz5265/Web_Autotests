@@ -2,6 +2,7 @@ import com.gucci.entities.UserGenerated;
 import com.gucci.layers.web.page.auth.LoginPage;
 import com.gucci.layers.web.page.auth.SignUpPage;
 import com.gucci.layers.web.page.home.HomePage;
+import com.gucci.utils.WaitManager;
 import io.qameta.allure.Owner;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -39,6 +40,7 @@ public class LoginTest extends BaseWebTest{
                 .clickDeleteBtn()
                 .waitForPageLoaded()
                 .clickContinueBtn();
+        WaitManager.pauseInSeconds(30);
     }
 
     @Test
@@ -55,6 +57,7 @@ public class LoginTest extends BaseWebTest{
                 .waitForPageLoaded()
                 .loginUser("fasdfsaf@gmail.com", "ffasdfsa", LoginPage.class)
                 .verifyIncorrectCredHeaderIsVisible();
+        WaitManager.pauseInSeconds(20);
     }
 
     @Test

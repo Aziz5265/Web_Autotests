@@ -4,6 +4,7 @@ import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.logevents.SelenideLogger;
 import com.gucci.layers.web.manager.WebDriverManager;
 import com.gucci.layers.web.page.home.HomePage;
+import io.qameta.allure.Step;
 import io.qameta.allure.selenide.AllureSelenide;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
@@ -13,10 +14,11 @@ import static com.gucci.config.ConfigurationManager.getAppConfig;
 public class BaseWebTest {
 private final String BASE_URL = getAppConfig().baseUrl();
 
-    public  <T> T open(String endpoint, Class<T> clazz){
-        Selenide.open(BASE_URL, HomePage.class)
-                .waitForPageLoaded();
-        return Selenide.open(String.format("%s/%s",BASE_URL, endpoint),clazz);
+    @Step("Open the {1}")
+    public <T> T open(String endPoint, Class<T> clazz) {
+        T page = Selenide.open(String.format("%s/%s", BASE_URL, endPoint), clazz);
+        WebDriverManager.configureRemoteDriver();
+        return page;
     }
     @BeforeAll
     public static void setUp(){

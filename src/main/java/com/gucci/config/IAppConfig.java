@@ -11,4 +11,21 @@ public interface IAppConfig extends Config {
     @Key("headless.mode")
     boolean headless();
 
+    @Key("docker.remote")
+    boolean remote();
+
+    @Key("remote.url.docker")
+    String dockerUrl();
+
+    @Key("server")
+    String server();
+
+    @Key("port")
+    Integer port();
+
+    @Key("user")
+    String user();
+
+    @Key("sqlpassword")
+    String sqlpassword();
 }

@@ -1,5 +1,6 @@
 import com.gucci.layers.web.page.home.HomePage;
 import com.gucci.layers.web.page.sections.CartPage;
+import com.gucci.utils.WaitManager;
 import io.qameta.allure.Owner;
 import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.DisplayName;
@@ -38,6 +39,7 @@ public class HomePageTest extends BaseWebTest{
                     .isEqualTo("You have been successfully subscribed!");
         });
     softAssertions.assertAll();
+        WaitManager.pauseInSeconds(20);
     }
     @Test
     @DisplayName("Test case 11: verify subscription in cart page")
